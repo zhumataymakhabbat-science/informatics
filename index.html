@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЖИ + Python | Мектеп Информатикасы Әдістемесі</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════════════ */
+:root {
+  --bg: #f8fafc; 
+  --bg2: #f1f5f9; 
+  --bg3: #e2e8f0;
+  --surface: #ffffff; 
+  --surface2: #f8fafc;
+  
+  --border: rgba(59, 130, 246, 0.2); 
+  --border2: rgba(59, 130, 246, 0.4);
+  --teal: #2563eb; 
+  --teal2: #1d4ed8;
+  --teal-dim: rgba(37, 99, 235, 0.1); 
+  --teal-glow: rgba(37, 99, 235, 0.3);
+  
+  --amber: #f59e0b; 
+  --coral: #ef4444; 
+  --blue: #3b82f6; 
+  --green: #10b981; 
+  --violet: #8b5cf6;
+  
+  --text: #0f172a; 
+  --text2: #334155; 
+  --text3: #64748b;
+  
+  --ff-display: 'Manrope', sans-serif;
+  --ff-body: 'Manrope', sans-serif;
+  --ff-mono: 'Fira Code', monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--ff-body);line-height:1.7;overflow-x:hidden}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--teal);border-radius:3px}
+img{max-width:100%;display:block}
+a{color:var(--teal);text-decoration:none}
+
+/* ═══════════════════════════════════════════════
+   BACKGROUND GRID
+═══════════════════════════════════════════════ */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(var(--border) 1px,transparent 1px),
+    linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:64px 64px;opacity:.6;
+}
+
+/* ═══════════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:1rem 2.5rem;display:flex;justify-content:space-between;align-items:center;
+  background:rgba(255,255,255,.85);backdrop-filter:blur(18px) saturate(180%);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:var(--ff-display);font-weight:800;font-size:1.25rem;
+  letter-spacing:.04em;color:var(--teal);
+}
+.nav-logo span{color:var(--text)}
+.nav-links{display:flex;gap:2.2rem;list-style:none}
+.nav-links a{
+  font-family:var(--ff-display);font-size:.85rem;font-weight:600;
+  color:var(--text2);letter-spacing:.05em;text-transform:uppercase;transition:color .2s;
+}
+.nav-links a:hover{color:var(--teal)}
+.nav-pill{
+  background:var(--teal);color:#fff;font-family:var(--ff-display);
+  font-weight:700;font-size:.85rem;padding:.5rem 1.2rem;border-radius:6px;
+  letter-spacing:.05em;transition:all .22s;
+}
+.nav-pill:hover{background:var(--teal2);box-shadow:0 0 22px var(--teal-glow);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:22px;height:2px;background:var(--text2);border-radius:2px;transition:.3s}
+.mobile-menu{
+  display:none;position:fixed;top:65px;left:0;right:0;z-index:190;
+  background:rgba(255,255,255,.97);backdrop-filter:blur(20px);
+  padding:1.5rem 2rem;border-bottom:1px solid var(--border);flex-direction:column;gap:1rem;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  font-family:var(--ff-display);font-size:.9rem;font-weight:600;
+  color:var(--text2);letter-spacing:.06em;text-transform:uppercase;padding:.4rem 0;
+  border-bottom:1px solid var(--border);
+}
+
+/* ═══════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════ */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:7rem 2.5rem 5rem;position:relative;overflow:hidden;
+}
+.hero-glow{
+  position:absolute;top:10%;right:5%;width:620px;height:520px;
+  background:radial-gradient(ellipse,rgba(0,212,184,.1) 0%,transparent 68%);
+  pointer-events:none;
+}
+.hero-glow2{
+  position:absolute;bottom:5%;left:-5%;width:440px;height:380px;
+  background:radial-gradient(ellipse,rgba(74,158,255,.07) 0%,transparent 68%);
+  pointer-events:none;
+}
+.hero-inner{
+  max-width:1140px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1.1fr 1fr;gap:5rem;align-items:center;position:relative;z-index:1;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.55rem;
+  background:var(--teal-dim);border:1px solid var(--border2);border-radius:30px;
+  padding:.35rem 1rem;margin-bottom:1.6rem;
+  font-family:var(--ff-display);font-size:.72rem;font-weight:700;color:var(--teal);letter-spacing:.1em;text-transform:uppercase;
+}
+.badge-dot{width:7px;height:7px;background:var(--teal);border-radius:50%;animation:blink 2.2s infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.7)}}
+h1{
+  font-family:var(--ff-display);font-weight:800;
+  font-size:clamp(2.5rem,4.5vw,3.9rem);line-height:1.08;letter-spacing:-.025em;margin-bottom:1.3rem;
+}
+h1 em{
+  font-style:normal;color:transparent;
+  background:linear-gradient(120deg,var(--teal),var(--blue));
+  -webkit-background-clip:text;background-clip:text;
+}
+.hero-sub{
+  font-size:1.05rem;color:var(--text2);line-height:1.82;font-weight:300;margin-bottom:2.2rem;max-width:500px;
+}
+.hero-btns{display:flex;gap:.9rem;flex-wrap:wrap}
+.btn{
+  font-family:var(--ff-display);font-weight:700;font-size:.88rem;
+  padding:.72rem 1.7rem;border-radius:6px;letter-spacing:.04em;transition:all .25s;cursor:pointer;border:none;
+}
+.btn-solid{background:var(--teal);color:var(--bg)}
+.btn-solid:hover{background:var(--teal2);box-shadow:0 0 32px var(--teal-glow);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--teal);border:1px solid var(--border2)}
+.btn-ghost:hover{background:var(--teal-dim);transform:translateY(-2px)}
+.hero-stats{
+  display:flex;gap:2.5rem;margin-top:2.8rem;padding-top:2.2rem;
+  border-top:1px solid var(--border);flex-wrap:wrap;
+}
+.stat-val{font-family:var(--ff-display);font-size:2rem;font-weight:800;color:var(--teal);line-height:1}
+.stat-lbl{font-size:.72rem;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-top:.25rem}
+
+/* Code Window */
+.code-win{
+  background:var(--surface);border:1px solid var(--border2);border-radius:14px;
+  overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px var(--border);
+  animation:float 7s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.win-bar{
+  background:var(--surface2);padding:.7rem 1rem;
+  display:flex;align-items:center;gap:.5rem;border-bottom:1px solid var(--border);
+}
+.win-dot{width:11px;height:11px;border-radius:50%}
+.win-dot.r{background:#ff5f56}.win-dot.y{background:#ffbd2e}.win-dot.g{background:#27c93f}
+.win-fname{margin-left:.4rem;font-family:var(--ff-mono);font-size:.73rem;color:var(--text3)}
+.win-body{padding:1.6rem 1.4rem;font-family:var(--ff-mono);font-size:.8rem;line-height:2}
+.kw{color:#c792ea}.fn{color:#82aaff}.st{color:#c3e88d}.nu{color:#f78c6c}.cm{color:var(--text3)}.op{color:var(--teal)}
+
+/* ═══════════════════════════════════════════════
+   SHARED
+═══════════════════════════════════════════════ */
+section{position:relative;z-index:1;padding:6.5rem 2.5rem}
+.alt-bg{background:var(--bg2)}
+.container{max-width:1140px;margin:0 auto;width:100%}
+.sec-label{
+  font-family:var(--ff-display);font-size:.7rem;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:.7rem;
+}
+.sec-title{
+  font-family:var(--ff-display);font-weight:800;
+  font-size:clamp(1.9rem,3vw,2.7rem);letter-spacing:-.022em;line-height:1.18;margin-bottom:1rem;
+}
+.sec-desc{font-size:1rem;color:var(--text2);max-width:560px;line-height:1.85;font-weight:300;margin-bottom:2.8rem}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
+.rv.vis{opacity:1;transform:none}
+.rv-d1{transition-delay:.1s}.rv-d2{transition-delay:.2s}.rv-d3{transition-delay:.3s}.rv-d4{transition-delay:.4s}
+
+/* ═══════════════════════════════════════════════
+   MTPRB MODEL
+═══════════════════════════════════════════════ */
+.model-track{
+  position:relative;display:flex;flex-direction:column;gap:4px;margin-top:1rem;
+}
+.model-track::before{
+  content:'';position:absolute;left:27px;top:32px;bottom:32px;
+  width:2px;background:linear-gradient(to bottom,var(--teal) 0%,rgba(0,212,184,.08) 100%);
+}
+.mstep{
+  display:flex;gap:2rem;align-items:flex-start;padding:1.2rem 0;
+  opacity:0;transform:translateX(-18px);transition:opacity .55s ease,transform .55s ease;
+}
+.mstep.vis{opacity:1;transform:none}
+.mstep-circle{
+  width:56px;height:56px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--ff-display);font-size:1.25rem;font-weight:800;
+  flex-shrink:0;border:2px solid;position:relative;z-index:1;
+  box-shadow:0 0 20px var(--c,transparent);
+}
+.mstep-body{
+  flex:1;background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:1.4rem 1.6rem;transition:border-color .25s,box-shadow .25s;
+}
+.mstep-body:hover{border-color:var(--border2);box-shadow:0 8px 30px rgba(0,212,184,.07)}
+.mstep-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;flex-wrap:wrap;gap:.4rem}
+.mstep-name{font-family:var(--ff-display);font-size:1.02rem;font-weight:700}
+.mstep-time{font-family:var(--ff-mono);font-size:.73rem;background:var(--teal-dim);color:var(--teal);padding:.2rem .7rem;border-radius:20px}
+.mstep-desc{font-size:.9rem;color:var(--text2);line-height:1.72;margin-bottom:.9rem}
+.mstep-tools{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{font-family:var(--ff-mono);font-size:.69rem;padding:.18rem .65rem;border-radius:20px;border:1px solid}
+
+/* ═══════════════════════════════════════════════
+   TOOLS
+═══════════════════════════════════════════════ */
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem}
+.tool-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:1.5rem;transition:all .25s;position:relative;overflow:hidden;
+}
+.tool-card::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 80% 15%,var(--glow,transparent),transparent 60%);
+  opacity:0;transition:opacity .3s;
+}
+.tool-card:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.tool-card:hover::after{opacity:1}
+.tool-icon{
+  width:44px;height:44px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1rem;
+}
+.tool-name{font-family:var(--ff-display);font-size:.98rem;font-weight:700;margin-bottom:.25rem}
+.tool-cat{font-family:var(--ff-mono);font-size:.72rem;color:var(--teal);margin-bottom:.7rem}
+.tool-desc{font-size:.86rem;color:var(--text2);line-height:1.68;margin-bottom:.9rem}
+.tool-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.ttag{font-family:var(--ff-mono);font-size:.68rem;padding:.18rem .6rem;border-radius:20px}
+
+/* ═══════════════════════════════════════════════
+   CURRICULUM
+═══════════════════════════════════════════════ */
+.class-tabs{display:flex;gap:.55rem;margin-bottom:1.6rem;flex-wrap:wrap}
+.ctab{
+  font-family:var(--ff-display);font-size:.82rem;font-weight:700;
+  padding:.5rem 1.35rem;border-radius:6px;border:1px solid var(--border);
+  background:transparent;color:var(--text3);cursor:pointer;transition:all .2s;letter-spacing:.04em;
+}
+.ctab.on{background:var(--teal);color:var(--bg);border-color:var(--teal)}
+.ctab:hover:not(.on){border-color:var(--border2);color:var(--text)}
+.curr-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border)}
+.curr-tbl{width:100%;border-collapse:collapse;background:var(--surface);min-width:780px}
+.curr-tbl th{
+  background:var(--surface2);padding:.9rem 1rem;text-align:left;
+  font-family:var(--ff-display);font-size:.73rem;font-weight:700;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--text3);border-bottom:1px solid var(--border);
+}
+.curr-tbl td{
+  padding:.9rem 1rem;font-size:.86rem;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.52;color:var(--text2);
+}
+.curr-tbl tr:last-child td{border-bottom:none}
+.curr-tbl tr:hover td{background:rgba(0,212,184,.03)}
+.wk{
+  display:inline-block;font-family:var(--ff-mono);font-size:.68rem;
+  background:var(--teal-dim);color:var(--teal);border:1px solid var(--border2);
+  padding:.12rem .55rem;border-radius:20px;white-space:nowrap;
+}
+.ai-b{
+  display:inline-block;font-family:var(--ff-mono);font-size:.65rem;
+  padding:.12rem .5rem;border-radius:3px;margin:.1rem;border:1px solid;
+}
+
+/* ═══════════════════════════════════════════════
+   TASKS
+═══════════════════════════════════════════════ */
+.level-tabs{display:flex;gap:.55rem;margin-bottom:1.6rem;flex-wrap:wrap}
+.ltab{
+  font-family:var(--ff-display);font-size:.82rem;font-weight:700;
+  padding:.5rem 1.35rem;border-radius:6px;border:1px solid var(--border);
+  background:transparent;cursor:pointer;transition:all .2s;letter-spacing:.04em;
+}
+.tasks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.2rem}
+.task-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:1.4rem;transition:border-color .25s;display:flex;flex-direction:column;gap:.7rem;
+}
+.task-card:hover{border-color:var(--border2)}
+.task-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}
+.task-title{font-family:var(--ff-display);font-size:.95rem;font-weight:700;line-height:1.3}
+.lbadge{font-family:var(--ff-mono);font-size:.68rem;padding:.18rem .6rem;border-radius:20px;white-space:nowrap;flex-shrink:0}
+.task-topic{font-family:var(--ff-mono);font-size:.7rem;color:var(--text3)}
+.task-desc{font-size:.85rem;color:var(--text2);line-height:1.65}
+.task-code{
+  background:var(--bg);border:1px solid var(--border);border-radius:8px;
+  padding:.9rem 1rem;font-family:var(--ff-mono);font-size:.74rem;line-height:1.85;
+  color:#c3e88d;overflow-x:auto;white-space:pre;
+}
+.task-ai{
+  display:flex;gap:.6rem;align-items:flex-start;
+  background:rgba(74,158,255,.08);border:1px solid rgba(74,158,255,.22);border-radius:8px;
+  padding:.7rem .9rem;font-size:.8rem;color:#7ab8ff;line-height:1.6;
+}
+.ai-icon{flex-shrink:0;margin-top:2px;font-size:1rem}
+
+/* ═══════════════════════════════════════════════
+   PROMPTS
+═══════════════════════════════════════════════ */
+.prompts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.2rem}
+.prompt-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:1.4rem;transition:border-color .25s;display:flex;flex-direction:column;gap:.8rem;
+}
+.prompt-card:hover{border-color:var(--border2)}
+.prompt-lbl{
+  font-family:var(--ff-display);font-size:.75rem;font-weight:700;
+  letter-spacing:.07em;text-transform:uppercase;
+}
+.prompt-box{
+  background:var(--bg);border:1px solid var(--border);border-radius:8px;
+  padding:1rem;font-family:var(--ff-mono);font-size:.74rem;
+  line-height:1.9;color:var(--text2);flex:1;
+}
+.prompt-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.prompt-purpose{font-size:.77rem;color:var(--text3);font-style:italic}
+.copy-btn{
+  background:var(--teal-dim);border:1px solid var(--border2);color:var(--teal);
+  font-family:var(--ff-mono);font-size:.7rem;padding:.3rem .8rem;
+  border-radius:4px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:.35rem;
+}
+.copy-btn:hover{background:var(--teal);color:var(--bg)}
+.copy-btn.done{background:var(--green);border-color:var(--green);color:var(--bg)}
+
+/* ═══════════════════════════════════════════════
+   RUBRIC
+═══════════════════════════════════════════════ */
+.rub-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border)}
+.rub-tbl{width:100%;border-collapse:collapse;background:var(--surface);min-width:800px}
+.rub-tbl th{
+  background:var(--surface2);padding:.85rem 1rem;text-align:left;
+  font-family:var(--ff-display);font-size:.72rem;font-weight:700;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--text3);border-bottom:1px solid var(--border);
+}
+.rub-tbl th:not(:first-child){text-align:center}
+.rub-tbl td{padding:.9rem 1rem;font-size:.84rem;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.55;color:var(--text2)}
+.rub-tbl tr:last-child td{border-bottom:none}
+.rub-tbl td:first-child{font-family:var(--ff-display);font-weight:700;color:var(--text);width:160px}
+.sh4{color:#27c93f}.sh3{color:#4a9eff}.sh2{color:var(--amber)}.sh1{color:var(--coral)}
+.sh{display:inline-block;padding:.2rem .65rem;border-radius:20px;font-family:var(--ff-mono);font-size:.7rem}
+
+/* ═══════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════ */
+footer{
+  background:var(--bg2);border-top:1px solid var(--border);
+  padding:4.5rem 2.5rem 2rem;position:relative;z-index:1;
+}
+.footer-grid{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:3.5rem}
+.f-brand{font-family:var(--ff-display);font-weight:800;font-size:1.4rem;color:var(--teal);margin-bottom:.7rem}
+.f-brand span{color:var(--text)}
+.f-desc{font-size:.86rem;color:var(--text3);line-height:1.75}
+.f-col h4{
+  font-family:var(--ff-display);font-size:.72rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:1.1rem;
+}
+.f-col ul{list-style:none}
+.f-col li{margin-bottom:.55rem}
+.f-col a{font-size:.86rem;color:var(--text2);transition:color .2s}
+.f-col a:hover{color:var(--teal)}
+.f-bottom{
+  max-width:1140px;margin:2.5rem auto 0;padding-top:1.5rem;border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.78rem;color:var(--text3);flex-wrap:wrap;gap:.5rem;
+}
+.f-dots{display:flex;gap:.6rem;align-items:center}
+.f-dot{width:6px;height:6px;border-radius:50%;background:var(--teal);opacity:.5}
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════ */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr}
+  .code-win{display:none}
+  .footer-grid{grid-template-columns:1fr}
+  .nav-links,.nav-pill{display:none}
+  .hamburger{display:flex}
+  nav{padding:.85rem 1.5rem}
+  section{padding:5rem 1.5rem}
+}
+@media(max-width:600px){
+  h1{font-size:2.1rem}
+  .hero-stats{gap:1.4rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════ NAV ══════════════════════════ -->
+<nav>
+  <div class="nav-logo">ЖИ<span>+Python</span></div>
+  <ul class="nav-links">
+    <li><a href="#model">Модель</a></li>
+    <li><a href="#tools">Құралдар</a></li>
+    <li><a href="#curriculum">Жоспарлар</a></li>
+    <li><a href="#tasks">Тапсырмалар</a></li>
+    <li><a href="#prompts">Промттар</a></li>
+    <li><a href="#rubric">Бағалау</a></li>
+  </ul>
+  <a href="#model" class="nav-pill">Бастау →</a>
+  <div class="hamburger" id="ham" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#model" onclick="closeMenu()">МТПРБ Моделі</a>
+  <a href="#tools" onclick="closeMenu()">ЖИ Құралдары</a>
+  <a href="#curriculum" onclick="closeMenu()">Жоспарлар</a>
+  <a href="#tasks" onclick="closeMenu()">Тапсырмалар</a>
+  <a href="#prompts" onclick="closeMenu()">Промттар</a>
+  <a href="#rubric" onclick="closeMenu()">Бағалау</a>
+</div>
+
+<!-- ══════════════════════════ HERO ══════════════════════════ -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><span class="badge-dot"></span>🇰🇿 Орта мектептеке арналған</div>
+      <h1>Информатика пәнін <em>жасанды интеллект</em> арқылы Pythonпрограммалау тілін оқыту</h1>
+      <p class="hero-sub">7–9 сынып информатика мұғалімдеріне арналған толық педагогикалық әдістеме. МТПРБ моделі, ЖИ жіктелімі, нақты сабақ сценарийлері, деңгейлік тапсырмалар және промттары.</p>
+      <div class="hero-btns">
+        <a href="#model" class="btn btn-solid">Әдістемені зерттеу</a>
+        <a href="#tasks" class="btn btn-ghost">Тапсырмалар →</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-val">3</div><div class="stat-lbl">Сынып деңгейі</div></div>
+        <div><div class="stat-val">8</div><div class="stat-lbl">ЖИ құралы</div></div>
+        <div><div class="stat-val">48</div><div class="stat-lbl">Қысқа мерзімді жоспар</div></div>
+        <div><div class="stat-val">45+</div><div class="stat-lbl">Тапсырма</div></div>
+      </div>
+    </div>
+    <div class="code-win">
+      <div class="win-bar">
+        <div class="win-dot r"></div><div class="win-dot y"></div><div class="win-dot g"></div>
+        <span class="win-fname">lesson_07_03.py — Тармақталу алгоритмі</span>
+      </div>
+      <div class="win-body">
+<span class="cm"># 8-сынып · if-else · ChatGPT,Google Colab,Gemini,Replit </span><br>
+<span class="cm"># «3 қадам ережесі» бойынша жазылды</span><br><br>
+<span class="kw">def</span> <span class="fn">check_grade</span>(<span class="op">score</span>: <span class="kw">int</span>) -> <span class="kw">str</span>:<br>
+&nbsp;&nbsp;<span class="cm"># Оқушы алдымен өзі жазады ↓</span><br>
+&nbsp;&nbsp;<span class="kw">if</span> <span class="op">score</span> &gt;= <span class="nu">90</span>:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> <span class="st">"Үздік ⭐"</span><br>
+&nbsp;&nbsp;<span class="kw">elif</span> <span class="op">score</span> &gt;= <span class="nu">75</span>:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> <span class="st">"Жақсы ✓"</span><br>
+&nbsp;&nbsp;<span class="kw">elif</span> <span class="op">score</span> &gt;= <span class="nu">60</span>:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> <span class="st">"Қанағат"</span><br>
+&nbsp;&nbsp;<span class="kw">else</span>:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> <span class="st">"Қайталау қажет"</span><br><br>
+<span class="cm"># Copilot нұсқасымен салыстыр → неге?</span><br>
+<span class="fn">print</span>(<span class="fn">check_grade</span>(<span class="kw">int</span>(<span class="fn">input</span>(<span class="st">"Балл: "</span>))))
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ MODEL ══════════════════════════ -->
+<section id="model" class="alt-bg">
+<div class="container">
+  <p class="sec-label rv">Педагогикалық цикл</p>
+  <h2 class="sec-title rv rv-d1">МТПРБ Моделі</h2>
+  <p class="sec-desc rv rv-d2">ЖИ технологияларын информатика пәнінде енгізудің дидактикалық жүйесі Выготский ZPD, Блум таксономиясы, TRACK шеңбері негізінде жасалынған.</p>
+  <div class="model-track" id="modelTrack"></div>
+</div>
+</section>
+
+<!-- ══════════════════════════ TOOLS ══════════════════════════ -->
+<section id="tools">
+<div class="container">
+  <p class="sec-label rv">Цифрлық құралдар</p>
+  <h2 class="sec-title rv rv-d1">ЖИ құралдары</h2>
+  <p class="sec-desc rv rv-d2">Педагогикалық функция, Python тақырыптары мен қолжетімділік бойынша жіктелген  негізгі платформалар.</p>
+  <div class="tools-grid" id="toolsGrid"></div>
+</div>
+</section>
+
+<!-- ══════════════════════════ CURRICULUM ══════════════════════════ -->
+<section id="curriculum" class="alt-bg">
+<div class="container">
+  <p class="sec-label rv">Оқу жоспары</p>
+  <h2 class="sec-title rv rv-d1">Қысқа мерзімді жоспарлар</h2>
+  <p class="sec-desc rv rv-d2">ҚР БҒМ 2022 бағдарламасымен үйлесімді. Әр сабақ үшін ЖИ қолдану құралдары және пайдалануы көрсетілген.</p>
+  <div class="class-tabs">
+    <button class="ctab on" onclick="showClass(7,this)">7-сынып</button>
+    <button class="ctab" onclick="showClass(8,this)">8-сынып</button>
+    <button class="ctab" onclick="showClass(9,this)">9-сынып</button>
+  </div>
+  <div class="curr-wrap">
+    <table class="curr-tbl" id="currTbl"></table>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════ TASKS ══════════════════════════ -->
+<section id="tasks">
+<div class="container">
+  <p class="sec-label rv">Тапсырмалар жинағы</p>
+  <h2 class="sec-title rv rv-d1">Практикалық тапсырмалар</h2>
+  <p class="sec-desc rv rv-d2">Блум таксономиясы бойынша А/В/С деңгейіндегі тапсырмалар. Әр тапсырма Python коды үлгісі + нақты ЖИ тапсырмасымен.</p>
+  <div class="level-tabs" id="levelTabs"></div>
+  <div class="tasks-grid" id="tasksGrid"></div>
+</div>
+</section>
+
+<!-- ══════════════════════════ PROMPTS ══════════════════════════ -->
+<section id="prompts" class="alt-bg">
+<div class="container">
+  <p class="sec-label rv">Промт банкі</p>
+  <h2 class="sec-title rv rv-d1">Мұғалімге арналған промттар</h2>
+  <p class="sec-desc rv rv-d2">ChatGPT, Claude, Gemini-ге берілетін дидактикалық промттар. Сынақтан өткізілген, сабаққа дайын.</p>
+  <div class="prompts-grid" id="promptsGrid"></div>
+</div>
+</section>
+
+<!-- ══════════════════════════ RUBRIC ══════════════════════════ -->
+<section id="rubric">
+<div class="container">
+  <p class="sec-label rv">Бағалау жүйесі</p>
+  <h2 class="sec-title rv rv-d1">Аналитикалық рубрика</h2>
+  <p class="sec-desc rv rv-d2">5 критерий × 4 деңгей. Дайын өнім + ЖИ-мен жұмыс процесі + этика бірге бағаланады.</p>
+  <div class="rub-wrap">
+    <table class="rub-tbl" id="rubTbl"></table>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════ FOOTER ══════════════════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="f-brand">ЖИ<span>+Python</span></div>
+      <p class="f-desc">Мектеп информатикасында жасанды интеллект технологияларын кіріктірудің педагогикалық әдістемесі. Қазақстан 7–9 сынып мұғалімдеріне және оқушыларына арналған.</p>
+    </div>
+    <div class="f-col">
+      <h4>Навигация</h4>
+      <ul>
+        <li><a href="#model">МТПРБ Моделі</a></li>
+        <li><a href="#tools">ЖИ Құралдары</a></li>
+        <li><a href="#curriculum">Қысқа мерзімді жоспарлар</a></li>
+        <li><a href="#tasks">Практикалық тапсырмалар</a></li>
+        <li><a href="#prompts">Промттар</a></li>
+        <li><a href="#rubric">Бағалау рубрикасы</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Сыныптар</h4>
+      <ul>
+        <li><a href="#curriculum" onclick="showClass(7)">7-сынып — Python негіздері</a></li>
+        <li><a href="#curriculum" onclick="showClass(8)">8-сынып — Алгоритмдер, циклдер</a></li>
+        <li><a href="#curriculum" onclick="showClass(9)">9-сынып — Тізімдер, массив, функциялар</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <span>© 2024 ЖИ+Python Әдістемесі · Қазақстан Республикасы Жуматай Махаббат Алдиярқызы</span>
+    <div class="f-dots">
+      <div class="f-dot"></div>
+      <span>Жуматай М.А · 87479218423 · akzholovama@gmail.com</span>
+      <div class="f-dot"></div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════ DATA & LOGIC ══════════════════════════ -->
+<script>
+/* ── DATA ───────────────────────────────────────────────── */
+const STEPS = [
+  { L:'М', name:'Мотивация', time:'5–7 мин', col:'#00d4b8', bg:'rgba(0,212,184,.13)',
+    desc:'Тақырыпты нақты өмірмен байланыстыру. ChatGPT метафора мен сценарий жасаушы серік рөлінде. Оқушылар ЖИ жауабын болжайды — «Жарыс тактикасы».',
+    tools:['ChatGPT','Gemini','Топтық сұхбат'], tc:'rgba(0,212,184,.25)', bc:'rgba(0,212,184,.4)' },
+  { L:'Т', name:'Теория', time:'10–12 мин', col:'#4a9eff', bg:'rgba(74,158,255,.13)',
+    desc:'Жаңа Python концепциясын меңгерту. Khanmigo сократтық сұрақтар қояды. Whimsical AI алгоритм блок-схемасын 10 секундта жасайды.',
+    tools:['Khanmigo','Whimsical AI','Formative тест'], tc:'rgba(74,158,255,.25)', bc:'rgba(74,158,255,.4)' },
+  { L:'П', name:'Практика', time:'15–20 мин', col:'#f5a623', bg:'rgba(245,166,35,.13)',
+    desc:'«3 қадам ережесі»: (1) өз бетінше 5 мин → (2) Copilot/Replit scaffold → (3) ЖИ нұсқасымен салыстыру. Алгоритмдік ойлаудың нақты жаттығуы.',
+    tools:['Replit AI','GitHub Copilot','Pair Programming'], tc:'rgba(245,166,35,.25)', bc:'rgba(245,166,35,.4)' },
+  { L:'Р', name:'Рефлексия', time:'5–7 мин', col:'#c792ea', bg:'rgba(199,146,234,.13)',
+    desc:'«3-2-1» форматы: 3 үйренген нәрсе · 2 ЖИ туралы байқау · 1 сұрақ. Formative AI нәтижелерін нақты уақытта мұғалімнің панеліне жібереді.',
+    tools:['Formative AI','Google Forms'], tc:'rgba(199,146,234,.25)', bc:'rgba(199,146,234,.4)' },
+  { L:'Б', name:'Бағалау', time:'5 мин', col:'#52d982', bg:'rgba(82,217,130,.13)',
+    desc:'Exit Ticket: 3–5 сұрақтық тест. 80%+ → келесі тақырып; 60–80% → 10 мин қайталау; &lt;60% → толық қайталау. Деректерге сай шешім.',
+    tools:['Quizlet AI','Kahoot','Exit Ticket'], tc:'rgba(82,217,130,.25)', bc:'rgba(82,217,130,.4)' },
+];
+
+const TOOLS_DATA = [
+  { name:'ChatGPT (GPT-4o)', cat:'Сұхбаттасу ЖИ', icon:'🤖', ib:'rgba(0,212,184,.12)', glow:'rgba(0,212,184,.08)',
+    desc:'Python тақырыптарын метафора арқылы түсіндіру, сократтық сұрақтар, псевдокод жасау, код шолу. Барлық сынып деңгейінде.',
+    tags:[{t:'Тегін нұсқа',bg:'rgba(0,212,184,.15)',c:'#00d4b8'},{t:'7–9 сынып',bg:'rgba(82,217,130,.15)',c:'#52d982'},{t:'М+Т кезеңі',bg:'rgba(0,212,184,.1)',c:'#00a896'}] },
+  { name:'GitHub Copilot', cat:'Код жазу ЖИ', icon:'⚡', ib:'rgba(82,217,130,.12)', glow:'rgba(82,217,130,.08)',
+    desc:'Python кодын автотолықтыру, синтаксис scaffold. GitHub Education арқылы мектепке тегін. VS Code немесе github.dev-де жұмыс жасайды.',
+    tags:[{t:'Edu тегін',bg:'rgba(82,217,130,.15)',c:'#52d982'},{t:'8–9 сынып',bg:'rgba(74,158,255,.15)',c:'#4a9eff'},{t:'П кезеңі',bg:'rgba(245,166,35,.1)',c:'#f5a623'}] },
+  { name:'Replit AI (Ghostwriter)', cat:'Онлайн IDE + ЖИ', icon:'💻', ib:'rgba(245,166,35,.12)', glow:'rgba(245,166,35,.06)',
+    desc:'Орнатусыз браузерде Python IDE. Ghostwriter нақты уақытта ЖИ кеңесші. Teams for Education — мұғалім кодты бақылайды.',
+    tags:[{t:'Тегін бесплан',bg:'rgba(245,166,35,.15)',c:'#f5a623'},{t:'7–9 сынып',bg:'rgba(0,212,184,.12)',c:'#00d4b8'},{t:'П кезеңі',bg:'rgba(82,217,130,.1)',c:'#52d982'}] },
+  { name:'Khan Academy Khanmigo', cat:'Адаптивті тьютор', icon:'🎓', ib:'rgba(199,146,234,.12)', glow:'rgba(199,146,234,.06)',
+    desc:'Сократтық тьютор — дайын жауап бермейді. ZPD педагогикасы. Python алгоритмдеу негіздерінде өте тиімді.',
+    tags:[{t:'Тегін аккаунт',bg:'rgba(199,146,234,.15)',c:'#c792ea'},{t:'7–8 сынып',bg:'rgba(74,158,255,.12)',c:'#4a9eff'},{t:'Т кезеңі',bg:'rgba(0,212,184,.1)',c:'#00d4b8'}] },
+  { name:'Whimsical AI', cat:'Визуализация ЖИ', icon:'🗺️', ib:'rgba(74,158,255,.12)', glow:'rgba(74,158,255,.06)',
+    desc:'Алгоритм блок-схемасын, ойлау картасын автогенерациялайды. Python алгоритм логикасын 10 секундта визуализациялайды.',
+    tags:[{t:'Тегін бастапқы',bg:'rgba(74,158,255,.15)',c:'#4a9eff'},{t:'7–8 сынып',bg:'rgba(82,217,130,.12)',c:'#52d982'},{t:'Т кезеңі',bg:'rgba(199,146,234,.1)',c:'#c792ea'}] },
+  { name:'Formative AI', cat:'Автобағалау жүйесі', icon:'📊', ib:'rgba(255,107,107,.12)', glow:'rgba(255,107,107,.06)',
+    desc:'Нақты уақытта оқушы жауаптарын жіктеу. Python код тапсырмасын тест кейстерге сай автотексеру. Р+Б кезеңдерінде.',
+    tags:[{t:'Тегін негізгі',bg:'rgba(255,107,107,.15)',c:'#ff6b6b'},{t:'7–9 сынып',bg:'rgba(0,212,184,.12)',c:'#00d4b8'},{t:'Р+Б кезеңі',bg:'rgba(82,217,130,.1)',c:'#52d982'}] },
+  { name:'Quizlet AI', cat:'Флэшкарта + Тест', icon:'🃏', ib:'rgba(245,166,35,.12)', glow:'rgba(245,166,35,.06)',
+    desc:'Python терминологиясы, синтаксис, алгоритм анықтамалары үшін ЖИ флэшкарта. Exit Ticket тесті жасауда тиімді.',
+    tags:[{t:'Тегін/ақылы',bg:'rgba(245,166,35,.15)',c:'#f5a623'},{t:'7–9 сынып',bg:'rgba(74,158,255,.12)',c:'#4a9eff'},{t:'Б кезеңі',bg:'rgba(82,217,130,.1)',c:'#52d982'}] },
+  { name:'Claude (Anthropic)', cat:'Код шолу + Этика', icon:'✦', ib:'rgba(199,146,234,.12)', glow:'rgba(199,146,234,.06)',
+    desc:'Ұзын Python кодын шолу, рефакторинг. ЖИ этикасы тақырыбы бойынша пікірталас серігі. 9-сынып жоба кезеңінде.',
+    tags:[{t:'Тегін нұсқа',bg:'rgba(199,146,234,.15)',c:'#c792ea'},{t:'9-сынып',bg:'rgba(245,166,35,.12)',c:'#f5a623'},{t:'Код шолу',bg:'rgba(255,107,107,.1)',c:'#ff6b6b'}] },
+];
+
+const CURRICULUM = {
+  7:[
+    [1,2,'Алгоритм ұғымы. Python-ға кіріспе. print(), input()','М: ChatGPT «рецепт=алгоритм» сұхбаты; Т: Whimsical блок-схема','ChatGPT,Replit','Аты-жөніңді, жасыңды сұрап экранға шығаратын Python бағдарламасы'],
+    [3,4,'Айнымалылар. Деректер типтері: int, float, str, bool','Т: ChatGPT типтерді нақты мысалдармен; Б: Quizlet флэшкарта','ChatGPT,Quizlet','Дүкен: баға × мөлшер = жалпы сома есептейтін бағдарлама'],
+    [5,6,'if – elif – else тармақталу операторы','М: ChatGPT шарт метафорасы; П: Replit AI scaffold','ChatGPT,Replit,Whimsical','Оқушы бағасын (100 балл) «Үздік/Жақсы/Қанағат» деп жіктеу'],
+    [7,8,'for цикл. range() функциясы','П: Copilot for-цикл scaffold; Б: Formative Exit Ticket','Copilot,Formative','1-ден N-ге дейін сандардың жиынтығын есептеу'],
+    [9,10,'while цикл. break, continue операторлары','М: ChatGPT «лифт ↔ for vs while» метафорасы','ChatGPT,Replit','Пайдаланушы «шығу» тергенше сандарды жинақтаушы бағдарлама'],
+    [11,12,'Тізімдер (list): индекс, append(), len(), sort()','Т: Khanmigo сократтық; П: Replit + Copilot','Khanmigo,Copilot','5 оқушы бағасын тізімге жинап, орта мәні мен максимумын шығару'],
+    [13,14,'Функциялар: def, параметр, return','П: Copilot scaffold; Б: ChatGPT code review 3 нүкте','Copilot,ChatGPT','Celsius→Fahrenheit, шеңбер ауданы — 2 функция, Copilot нұсқасымен салыстыру'],
+    [15,16,'Кіші жоба: Калькулятор (4 амал + теріс тексеру)','П: Replit AI; Б: Formative + ауызша қорғау','Replit,Formative','ЖИ тек code review. Оқушы кез келген жолды ауызша түсіндіруі тиіс'],
+  ],
+  8:[
+    [1,2,'OOP негіздері: класс, объект, __init__(), self','М: ChatGPT «нақты объект → класс» сұхбаты; П: Copilot','ChatGPT,Copilot','Car класы: brand, speed атрибуттары; accelerate(), brake() методтары'],
+    [3,4,'Мұрагерлік. super(). Полиморфизм, method override','М: ChatGPT мұрагерлік метафорасы; П: Replit AI','ChatGPT,Replit','Animal → Dog, Cat. speak() методын override. Полиморфизм демонстрациясы'],
+    [5,6,'Деректер құрылымдары: Stack, Queue (list арқылы)','Т: Whimsical диаграмма; П: Copilot имплементация','Whimsical,Copilot','Stack класы: push(), pop(), is_empty(). Browser history симуляциясы'],
+    [7,8,'Іздеу алгоритмдері: Linear Search, Binary Search','П: time() арқылы уақыт өлшеу; ChatGPT Big-O кестесі','ChatGPT,Copilot','1000 элементте linear vs binary уақытын өлшеп, кестеде шығару'],
+    [9,10,'Сортировка: Bubble Sort, Selection Sort, Merge Sort','П: 1000 элементте 3 алгоритм уақытын салыстыру','ChatGPT,Copilot','matplotlib-те 3 алгоритмнің орындалу уақыт графигін салу'],
+    [11,12,'Файлдармен жұмыс: open(), csv модулі','П: Replit AI scaffold; ChatGPT error handling кеңесі','Replit,ChatGPT','CSV оқу → GPA≥4.0 фильтрлеу → жаңа CSV-ге жазу'],
+    [13,14,'SQLite: CREATE TABLE, INSERT, SELECT, UPDATE, DELETE','Т: ChatGPT SQL синтаксис; П: Copilot CRUD','ChatGPT,Copilot','Мектеп кітапхана базасы: кітап қосу, іздеу, жою, жаңарту'],
+    [15,16,'Жоба: Студент журналы жүйесі (Python + SQLite)','П: Replit AI; Б: ChatGPT code review + ауызша қорғау','Replit,ChatGPT','CRUD консольдік қосымша. ЖИ тек review. Кез келген функцияны ауызша түсіндір'],
+  ],
+  9:[
+    [1,2,'Декораторлар, lambda функциялар, генераторлар','М: ChatGPT метафора; П: Copilot advanced синтаксис','ChatGPT,Copilot','@timer декораторы; Fibonacci генераторы; map()+lambda тізім өңдеу'],
+    [3,4,'Деректер ғылымы: pandas, numpy негіздері','П: Replit AI CSV жүктеу; ChatGPT groupby кеңесі','ChatGPT,Replit','CSV жүктеу → тазалау → groupby → matplotlib диаграмма'],
+    [5,6,'Машиналық оқытуға кіріспе. Teachable Machine','М: ChatGPT ML vs Rule-based; П: Teachable Machine','ChatGPT,Google TM','Teachable Machine-да образ жіктеуші модель. Confusion matrix талдауы'],
+    [7,8,'Веб-технологиялар: HTML, CSS, JavaScript негіздері','П: Copilot HTML/CSS; Replit AI JS функция','Copilot,Replit','Жеке портфолио беті: семантикалық HTML + CSS Grid + JS анимация'],
+    [9,10,'Flask API негіздері: route, jsonify, request, redirect','П: Copilot route scaffold; Replit AI онлайн тест','Copilot,Replit','Flask-та /hello, /students GET, POST эндпойнттары'],
+    [11,12,'Кибертқауіпсіздік: XSS, SQL Injection, хэшинг','М: ChatGPT фишинг сценарийі; П: Claude этикалық талдау','ChatGPT,Claude','XSS, SQLi мысалдарын анықтау; bcrypt-пен пароль хэшинг практикасы'],
+    [13,14,'ЖИ этикасы: Bias, Deepfake, Privacy, Авторлық хұқық','М: Claude дебат серігі; П: Canva AI инфографика','Claude,Canva','«ЖИ авторлық хұқықты бұза ма?» — дебат + Canva инфографика жасау'],
+    [15,16,'Финалдық жоба: Flask + SQLite + HTML веб-қосымша','П: Replit AI; Б: ChatGPT code review + ауызша қорғау','Replit,ChatGPT','Толық CRUD Flask қосымшасы. ЖИ тек review. Архитектураны ауызша түсіндір'],
+  ]
+};
+
+const TASKS = [
+  { lv:'A', topic:'7-сынып · Тармақталу', title:'Жұп немесе тақ анықтаушы',
+    desc:'Пайдаланушы санды енгізеді, бағдарлама санның жұп немесе тақ екенін экранға шығарады.',
+    code:'n = int(input("Санды енгіз: "))\nif n % 2 == 0:\n    print("Жұп сан ✓")\nelse:\n    print("Тақ сан")',
+    ai:'ChatGPT: «% оператор Python-да не жасайды? Бір нақты мысал бер.»' },
+  { lv:'A', topic:'7-сынып · Цикл', title:'1-ден N-ге жай сандар',
+    desc:'Пайдаланушы N санын енгізеді, бағдарлама 1-ден N-ге дейін барлық жай санды экранға шығарады.',
+    code:'n = int(input("N мәні: "))\nfor i in range(2, n + 1):\n    if all(i % j != 0 for j in range(2, i)):\n        print(i)',
+    ai:'Khanmigo: «Жай санды анықтаудың алгоритмін сократтық тәсілмен түсіндір.»' },
+  { lv:'A', topic:'7-сынып · Функция', title:'Температура конверторы',
+    desc:'Цельсийді Фаренгейтке айналдыратын функция жаз. Формула: F = C × 9/5 + 32.',
+    code:'def celsius_to_f(c):\n    return c * 9 / 5 + 32\n\ntemp = float(input("Celsius: "))\nprint(f"{celsius_to_f(temp):.1f} °F")',
+    ai:'Copilot: Функция сигнатурасын жаз — Copilot ұсынысын алмас бұрын return неге қажет екенін жұбыңа айт.' },
+  { lv:'A', topic:'7-сынып · Тізім', title:'Тізімдегі статистика',
+    desc:'5 санды тізімге жина. min(), max(), sum()/len() арқылы минимум, максимум, орта мән шығар.',
+    code:'nums = []\nfor i in range(5):\n    nums.append(int(input(f"{i+1}-сан: ")))\nprint(f"Min: {min(nums)}, Max: {max(nums)}")\nprint(f"Орта: {sum(nums)/len(nums):.2f}")',
+    ai:'ChatGPT: «Python-да list.sort() мен sorted() айырмасы не?» деп сократтық сұхбат жүргіз.' },
+  { lv:'B', topic:'8-сынып · OOP', title:'BankAccount класы',
+    desc:'deposit(), withdraw() методтары бар класс. Теріс сомаға тексеру, баланс нөлден төмен болмасын.',
+    code:'class BankAccount:\n    def __init__(self, owner):\n        self.owner = owner\n        self.balance = 0\n    def deposit(self, amt):\n        if amt > 0: self.balance += amt\n    def withdraw(self, amt):\n        if 0 < amt <= self.balance:\n            self.balance -= amt\n        else:\n            print("Қате: баланс жетпейді")',
+    ai:'Copilot: __init__ жазып бастаңыз. Ұсынысты қабылдамас бұрын balance неге 0 болатынын жұбыңа айтыңыз.' },
+  { lv:'B', topic:'8-сынып · Алгоритм', title:'Linear vs Binary уақыт өлшеу',
+    desc:'1000 элементті тізімде linear vs binary іздеу уақытын time.perf_counter() арқылы өлшеп, нәтижені кестеде шығар.',
+    code:'import time, random\ndata = sorted(random.sample(range(10000), 1000))\ntarget = random.choice(data)\n\nt = time.perf_counter()\nfor x in data:\n    if x == target: break\nlt = time.perf_counter() - t\n\nprint(f"Linear: {lt:.8f}s")\n# Binary search жаз...',
+    ai:'ChatGPT: «1000 элементте O(n) неше операция жасайды? O(log n) ше? Кестемен салыстыр.»' },
+  { lv:'B', topic:'8-сынып · SQLite', title:'Кітапхана деректер қоры',
+    desc:'books кестесін жаса (id, title, author, year). 5 кітап енгіз. 2010-нан кейін шыққандарды сұрыптап шығар.',
+    code:'import sqlite3\nconn = sqlite3.connect("library.db")\nc = conn.cursor()\nc.execute("""CREATE TABLE IF NOT EXISTS books\n    (id INT, title TEXT, author TEXT, year INT)""")\nc.execute("INSERT INTO books VALUES(1,\'Абай жолы\',\'М.Әуезов\',1949)")\nconn.commit()\nfor row in c.execute("SELECT * FROM books WHERE year > 2010"):\n    print(row)',
+    ai:'ChatGPT сократтық сұхбат: «WHERE шарты қалай жасалады? Мені жетелей сөйле, жауапты бермей.»' },
+  { lv:'C', topic:'9-сынып · Pandas', title:'Оқушылар деректерін талдау',
+    desc:'pandas-пен CSV жүктеп: пән бойынша орта баға есепте, ең жоғары бағаны тауып, matplotlib bar chart сал.',
+    code:'import pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv("grades.csv")\nprint(df.groupby("subject")["grade"].mean())\nprint("Максимум:", df.loc[df["grade"].idxmax()])\n\ndf.groupby("subject")["grade"].mean() \\\n  .plot(kind="bar", color="#00d4b8")\nplt.title("Пән бойынша орта баға")\nplt.tight_layout(); plt.show()',
+    ai:'ChatGPT Code Interpreter: CSV жүктеп, groupby нәтижесін pivot кестеге айналдырып бер.' },
+  { lv:'C', topic:'9-сынып · Flask', title:'Студент тіркеу API',
+    desc:'GET /students (тізім), POST /students (жаңа), DELETE /students/<id> — толық REST API жаса.',
+    code:'from flask import Flask, jsonify, request\napp = Flask(__name__)\ndb = [{"id": 1, "name": "Айгерім", "gpa": 4.5}]\n\n@app.route("/students")\ndef get_all():\n    return jsonify(db)\n\n@app.route("/students", methods=["POST"])\ndef add():\n    d = request.json\n    d["id"] = len(db) + 1\n    db.append(d)\n    return jsonify(d), 201',
+    ai:'Claude: «Осы Flask кодымда қауіпсіздік мәселесі бар ма? 2 нүктені атап бер, жөндеме.»' },
+];
+
+const PROMPTS = [
+  { lbl:'Метафора арқылы түсіндіру', col:'#00d4b8',
+    text:'Сен — 7-сынып информатика мұғалімісің.\nPython-дағы [ТАҚЫРЫП] тақырыбын\nкүнделікті өмірден 3 нақты мысалмен\nтүсіндір. Код жазба, тек метафора бер.',
+    purpose:'Мотивация кезеңі — тақырыпты өмірмен байланыстыру' },
+  { lbl:'Сократтық тьютор', col:'#4a9eff',
+    text:'Сен — Сократтық тьюторсың.\n[ТАҚЫРЫП] үйретесің.\nМаған дайын жауап берме.\nТек сұрақтар қоя отырып,\nмені өзімнің ойлауыммен жетелей.',
+    purpose:'Теория кезеңі — ZPD педагогикасы' },
+  { lbl:'Код шолу — 3 нүкте', col:'#f5a623',
+    text:'Бұл кодты 9-сынып оқушысы жазды:\n[КОД]\n3 жетіспеушілікті және\n2 жақсы жерді атап бер.\nЖөндеу кодын берме.',
+    purpose:'Бағалау кезеңі — формативтік кері байланыс' },
+  { lbl:'Дебаг жетелеуі', col:'#c792ea',
+    text:'Менің кодымда қате бар:\n[КОД]\nМаған дайын жауап берме.\nТексеру керек бөлімге бағыттай\nсұрақ қой.',
+    purpose:'Практика кезеңі — сыни ойлауды дамыту' },
+  { lbl:'Big-O талдауы', col:'#52d982',
+    text:'Осы Python функцияның\nуақыттық күрделілігін (Big-O) талда.\nОны жақсартуға болатын\n1 нақты жол ұсын:\n[КОД]',
+    purpose:'9-сынып — алгоритмдік тиімділік тақырыбы' },
+  { lbl:'Деңгейлі тапсырма жасау', col:'#ff6b6b',
+    text:'[ТАҚЫРЫП] бойынша 7-сынып\nоқушыларына 3 деңгейлі тапсырма жаса:\nА — базалық,\nБ — орта,\nВ — жоғары.\nТест кейстерімен бер.',
+    purpose:'Мұғалімге — деңгейлік тапсырма жоспарлау' },
+];
+
+const RUBRIC = [
+  ['Алгоритмдік ойлау',
+    'ЖИ-сыз дербес шеше алады; нәтижені сынай алады',
+    'ЖИ scaffold-мен шешеді; кодты өзі жазады',
+    'ЖИ-ның жардемімен ғана шешеді; түсінбейді',
+    'ЖИ кодын механикалық пайдаланады'],
+  ['Python код сапасы',
+    'Жұмыс жасайды, комментарийлер бар, тест өтеді',
+    'Жұмыс жасайды, кіші синтаксис қателері',
+    'Логикалық қателер бар, жардемсіз түзетілмейді',
+    'Іске қосылмайды; ЖИ-дан алынған жұмыс жасамайтын код'],
+  ['ЖИ-ны этикалық пайдалану',
+    'ЖИ scaffold, авторлықты нақты ажыратады',
+    'ЖИ идеяларын өз сөзімен жаза алады',
+    'ЖИ / өз жұмыс шекарасы бұлыңғыр',
+    'ЖИ жауабын тікелей тапсырады; мойындамайды'],
+  ['Сыни ойлау',
+    'ЖИ-ның 2+ қатесін / шектеулігін анықтайды',
+    'ЖИ жауабын сұрақ қоя отырып тексереді',
+    'ЖИ жауабын кейде тексереді',
+    'ЖИ жауабын ақиқат ретінде қабылдайды'],
+  ['Рефлексия тереңдігі',
+    '«3-2-1» толық; нақты метакогнитивтік пікір',
+    '2 нүкте толық; 1 нүкте үстірт',
+    'Формальды толтырылған; тереңдік жоқ',
+    'Бос немесе 1–2 сөзбен толтырылған'],
+];
+
+/* ── RENDER MODEL ─────────────────────────────────────────── */
+function renderModel() {
+  const track = document.getElementById('modelTrack');
+  track.innerHTML = STEPS.map(s => `
+    <div class="mstep">
+      <div class="mstep-circle" style="background:${s.bg};color:${s.col};border-color:${s.col};--c:${s.col}40">${s.L}</div>
+      <div class="mstep-body">
+        <div class="mstep-top">
+          <span class="mstep-name" style="color:${s.col}">${s.name}</span>
+          <span class="mstep-time">${s.time}</span>
+        </div>
+        <p class="mstep-desc">${s.desc}</p>
+        <div class="mstep-tools">
+          ${s.tools.map(t=>`<span class="chip" style="background:${s.tc};color:${s.col};border-color:${s.bc}">${t}</span>`).join('')}
+        </div>
+      </div>
+    </div>`).join('');
+  // animate on scroll
+  const steps = track.querySelectorAll('.mstep');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(()=>e.target.classList.add('vis'),i*120); io.unobserve(e.target); } });
+  }, {threshold:.2});
+  steps.forEach(s => io.observe(s));
+}
+
+/* ── RENDER TOOLS ─────────────────────────────────────────── */
+function renderTools() {
+  document.getElementById('toolsGrid').innerHTML = TOOLS_DATA.map(t => `
+    <div class="tool-card" style="--glow:${t.glow}">
+      <div class="tool-icon" style="background:${t.ib}">${t.icon}</div>
+      <div class="tool-name">${t.name}</div>
+      <div class="tool-cat">${t.cat}</div>
+      <div class="tool-desc">${t.desc}</div>
+      <div class="tool-tags">${t.tags.map(g=>`<span class="ttag" style="background:${g.bg};color:${g.c}">${g.t}</span>`).join('')}</div>
+    </div>`).join('');
+}
+
+/* ── RENDER CURRICULUM ────────────────────────────────────── */
+let currentClass = 7;
+function showClass(cls, btn) {
+  currentClass = cls;
+  document.querySelectorAll('.ctab').forEach(b => b.classList.remove('on'));
+  if (btn) btn.classList.add('on');
+  else document.querySelectorAll('.ctab')[cls-7].classList.add('on');
+  const rows = CURRICULUM[cls];
+  const toolColors = {'ChatGPT':'rgba(0,212,184,.18):#00d4b8','Gemini':'rgba(74,158,255,.18):#4a9eff','Replit':'rgba(245,166,35,.18):#f5a623','Copilot':'rgba(82,217,130,.18):#52d982','Khanmigo':'rgba(199,146,234,.18):#c792ea','Whimsical':'rgba(74,158,255,.18):#4a9eff','Formative':'rgba(255,107,107,.18):#ff6b6b','Quizlet':'rgba(245,166,35,.18):#f5a623','Claude':'rgba(199,146,234,.18):#c792ea','Google TM':'rgba(0,212,184,.18):#00d4b8','Canva':'rgba(255,107,107,.18):#ff6b6b'};
+  function toolBadge(t){const v=(toolColors[t.trim()]||'rgba(100,120,160,.18):#8fa3c8').split(':');return`<span class="ai-b" style="background:${v[0]};color:${v[1]};border-color:${v[1]}">${t.trim()}</span>`}
+  document.getElementById('currTbl').innerHTML = `
+    <thead><tr>
+      <th>Апта</th><th>Python тақырыбы</th><th>МТПРБ кіріктіру</th><th>ЖИ құралы</th><th>Тапсырма</th>
+    </tr></thead>
+    <tbody>${rows.map(r=>`<tr>
+      <td><span class="wk">${r[0]}–${r[1]}</span></td>
+      <td style="color:var(--text)">${r[2]}</td>
+      <td>${r[3]}</td>
+      <td>${r[4].split(',').map(toolBadge).join('')}</td>
+      <td>${r[5]}</td>
+    </tr>`).join('')}</tbody>`;
+}
+
+/* ── RENDER TASKS ─────────────────────────────────────────── */
+const lvStyle = {
+  A:{bg:'rgba(74,158,255,.18)',c:'#4a9eff',label:'А — Базалық'},
+  B:{bg:'rgba(245,166,35,.18)',c:'#f5a623',label:'Б — Орта'},
+  C:{bg:'rgba(255,107,107,.18)',c:'#ff6b6b',label:'В — Жоғары'},
+};
+function renderTasks(filter='all') {
+  const data = filter==='all' ? TASKS : TASKS.filter(t=>t.lv===filter);
+  document.getElementById('tasksGrid').innerHTML = data.map(t => {
+    const s = lvStyle[t.lv];
+    return `<div class="task-card">
+      <div class="task-top">
+        <div class="task-title">${t.title}</div>
+        <span class="lbadge" style="background:${s.bg};color:${s.c}">${s.label}</span>
+      </div>
+      <div class="task-topic">${t.topic}</div>
+      <div class="task-desc">${t.desc}</div>
+      <div class="task-code">${t.code}</div>
+      <div class="task-ai"><span class="ai-icon">🤖</span><span><strong>ЖИ тапсырмасы:</strong> ${t.ai}</span></div>
+    </div>`;
+  }).join('');
+}
+function buildLevelTabs() {
+  const tabs = [{v:'all',l:'Барлығы',c:'var(--teal)',bc:'var(--border2)'},{v:'A',l:'А — Базалық',c:'#4a9eff',bc:'rgba(74,158,255,.3)'},{v:'B',l:'Б — Орта',c:'#f5a623',bc:'rgba(245,166,35,.3)'},{v:'C',l:'В — Жоғары',c:'#ff6b6b',bc:'rgba(255,107,107,.3)'}];
+  document.getElementById('levelTabs').innerHTML = tabs.map(t=>`<button class="ltab${t.v==='all'?' on':''}" style="color:${t.c};border-color:${t.bc}" onclick="filterTasks('${t.v}',this)">${t.l}</button>`).join('');
+}
+function filterTasks(v,btn){
+  document.querySelectorAll('.ltab').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderTasks(v);
+}
+
+/* ── RENDER PROMPTS ───────────────────────────────────────── */
+function renderPrompts() {
+  document.getElementById('promptsGrid').innerHTML = PROMPTS.map((p,i)=>`
+    <div class="prompt-card">
+      <div class="prompt-lbl" style="color:${p.col}">${p.lbl}</div>
+      <div class="prompt-box" id="pt${i}">${p.text}</div>
+      <div class="prompt-foot">
+        <span class="prompt-purpose">${p.purpose}</span>
+        <button class="copy-btn" onclick="copyP(${i},this)">📋 Көшіру</button>
+      </div>
+    </div>`).join('');
+}
+function copyP(i,btn){
+  navigator.clipboard.writeText(document.getElementById('pt'+i).textContent);
+  btn.textContent='✓ Көшірілді';btn.classList.add('done');
+  setTimeout(()=>{btn.textContent='📋 Көшіру';btn.classList.remove('done')},2000);
+}
+
+/* ── RENDER RUBRIC ────────────────────────────────────────── */
+function renderRubric() {
+  const heads = ['4 — Үздік','3 — Жеткілікті','2 — Дамушы','1 — Бастапқы'];
+  const cls = ['sh4','sh3','sh2','sh1'];
+  document.getElementById('rubTbl').innerHTML = `
+    <thead><tr>
+      <th>Критерий (20%)</th>
+      ${heads.map((h,i)=>`<th><span class="sh ${cls[i]}">${h}</span></th>`).join('')}
+    </tr></thead>
+    <tbody>${RUBRIC.map(r=>`<tr>
+      <td>${r[0]}</td>
+      ${r.slice(1).map((c,i)=>`<td class="${cls[i]}">${c}</td>`).join('')}
+    </tr>`).join('')}</tbody>`;
+}
+
+/* ── REVEAL OBSERVER ──────────────────────────────────────── */
+function initReveal(){
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:.15});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+
+/* ── MOBILE MENU ──────────────────────────────────────────── */
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
+function closeMenu(){document.getElementById('mobileMenu').classList.remove('open')}
+
+/* ── INIT ─────────────────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded',()=>{
+  renderModel();
+  renderTools();
+  showClass(7);
+  buildLevelTabs();
+  renderTasks('all');
+  renderPrompts();
+  renderRubric();
+  initReveal();
+});
+</script>
+</body>
+</html>
