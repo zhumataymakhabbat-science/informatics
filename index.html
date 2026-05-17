@@ -530,8 +530,8 @@ footer{
 <!-- ══════════════════════════ PROMPTS ══════════════════════════ -->
 <section id="prompts" class="alt-bg">
 <div class="container">
-  <p class="sec-label rv">Промт банкі</p>
-  <h2 class="sec-title rv rv-d1">Мұғалімге арналған промттар</h2>
+  <p class="sec-label rv">Промттар</p>
+  <h2 class="sec-title rv rv-d1">Дидактикалық промпттар</h2>
   <p class="sec-desc rv rv-d2">ChatGPT, Claude, Gemini-ге берілетін дидактикалық промттар. Сынақтан өткізілген, сабаққа дайын.</p>
   <div class="prompts-grid" id="promptsGrid"></div>
 </div>
@@ -867,7 +867,7 @@ function copyP(i,btn){
 
 /* ── RENDER RUBRIC ────────────────────────────────────────── */
 function renderRubric() {
-  const heads = ['4 — Үздік','3 — Жеткілікті','2 — Дамушы','1 — Бастапқы'];
+  const heads = ['10-9 — Үздік','8-7 — Жеткілікті','6 — Дамушы','5-1 — Бастапқы'];
   const cls = ['sh4','sh3','sh2','sh1'];
   document.getElementById('rubTbl').innerHTML = `
     <thead><tr>
